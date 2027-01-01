@@ -30,6 +30,8 @@ import { FaMinus, FaPlus, FaRegImage, FaTrashAlt } from "react-icons/fa";
 import { toast } from "react-toastify";
 
 import { formatMoney } from "../../utils";
+import NativeSelect from "../../components/nativeSelect/NativeSelect";
+import { REMOVE_COUPON } from "../../redux/features/coupon/couponSlice";
 
 const mapShippingMethodToDeliveryOption = (method) => {
   const fee = Number(method?.fee || 0);
@@ -210,6 +212,7 @@ const Cart = () => {
 
   const clearCartItems = () => {
     dispatch(CLEAR_CART());
+    dispatch(REMOVE_COUPON());
 
     if (currentUser) {
       dispatch(saveCartDB({ cartItems: [] }));
@@ -429,11 +432,10 @@ const Cart = () => {
                     >
                       送貨方式
                     </label>
-                    <select
+                    <NativeSelect
                       id="delivery-method"
                       value={selectedDeliveryId}
-                      onChange={(e) => handleDeliverySelection(e.target.value)}
-                      onInput={(e) => handleDeliverySelection(e.target.value)}
+                      onChangeValue={handleDeliverySelection}
                       className="mt-3 block min-h-12 w-full rounded-2xl border border-zinc-200 bg-white px-4 text-sm text-zinc-950 outline-none transition focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
                     >
                       <option value="" disabled>
@@ -444,7 +446,7 @@ const Cart = () => {
                           {getDeliveryMethodLabel(method.name)}
                         </option>
                       ))}
-                    </select>
+                    </NativeSelect>
                     <div className="mt-3 flex items-center justify-between gap-4 text-sm">
                       <span className="text-zinc-500 dark:text-zinc-400">
                         運費

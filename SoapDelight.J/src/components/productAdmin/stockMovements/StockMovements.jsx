@@ -3,6 +3,7 @@ import { toast } from "react-toastify";
 import inventoryService from "../inventory/inventoryService";
 import { getStockMovementTypeLabel } from "../../../utils/statusLabels";
 import "./StockMovements.scss";
+import NativeSelect from "../../nativeSelect/NativeSelect";
 
 const emptyAddForm = {
   productId: "",
@@ -220,25 +221,25 @@ const StockMovements = () => {
   };
 
   const renderProductSelect = (name, value, onChange) => (
-    <select name={name} value={value} onChange={onChange} onInput={onChange}>
+    <NativeSelect name={name} value={value} onChangeValue={(next) => onChange({ target: { name, value: next } })}>
       <option value="">選擇商品</option>
       {productOptions.map((product) => (
         <option key={product.productId} value={product.productId}>
           {getProductLabel(product)}
         </option>
       ))}
-    </select>
+    </NativeSelect>
   );
 
   const renderLocationSelect = (name, value, onChange, defaultLabel = "選擇地點") => (
-    <select name={name} value={value} onChange={onChange} onInput={onChange}>
+    <NativeSelect name={name} value={value} onChangeValue={(next) => onChange({ target: { name, value: next } })}>
       <option value="">{defaultLabel}</option>
       {activeLocations.map((location) => (
         <option key={location._id} value={location.code}>
           {location.name} ({location.code})
         </option>
       ))}
-    </select>
+    </NativeSelect>
   );
 
   return (
