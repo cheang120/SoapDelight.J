@@ -201,7 +201,7 @@ const ProductItem = ({ product, grid, _id, name, price, regularPrice }) => {
             {hasDiscount && (
               <del className="text-sm text-zinc-400">MOP${regularPrice}</del>
             )}
-            <span className="text-base font-semibold text-zinc-950 dark:text-white">{`$MOP${price}`}</span>
+            <span className="text-base font-semibold text-zinc-950 dark:text-white">{`MOP$${price}`}</span>
           </p>
         </div>
 

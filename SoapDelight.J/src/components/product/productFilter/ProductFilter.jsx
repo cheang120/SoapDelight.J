@@ -9,6 +9,7 @@ import {
 import { GET_PRICE_RANGE } from "../../../redux/features/product/productSlice";
 import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
+import NativeSelect from "../../nativeSelect/NativeSelect";
 
 const ProductFilter = () => {
   const { products, minPrice, maxPrice } = useSelector(
@@ -108,10 +109,9 @@ const ProductFilter = () => {
           品牌
         </h4>
         <div className="mt-3">
-          <select
+          <NativeSelect
             value={brand}
-            onChange={(e) => setBrand(e.target.value)}
-            onInput={(e) => setBrand(e.target.value)}
+            onChangeValue={setBrand}
             className="min-h-11 w-full rounded-2xl border border-zinc-200 bg-white px-4 text-sm text-zinc-900 outline-none transition focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
           >
             {allBrands.map((brandOption) => (
@@ -119,7 +119,7 @@ const ProductFilter = () => {
                 {brandOption === "All" ? "全部" : brandOption}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </div>
       </div>
 

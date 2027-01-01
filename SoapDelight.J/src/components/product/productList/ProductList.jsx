@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import ReactPaginate from "react-paginate";
 import { FILTER_BY_SEARCH, SORT_PRODUCTS, selectFilteredProducts } from "../../../redux/features/product/filtersSlice";
 import { useSearchParams } from "react-router-dom";
+import NativeSelect from "../../nativeSelect/NativeSelect";
 
 
 const ProductList = ({ products }) => {
@@ -187,10 +188,9 @@ const ProductList = ({ products }) => {
               <label className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
                 排序
               </label>
-              <select
+              <NativeSelect
                 value={sort}
-                onChange={(e) => setSort(e.target.value)}
-                onInput={(e) => setSort(e.target.value)}
+                onChangeValue={setSort}
                 className="min-h-11 rounded-full border border-zinc-200 bg-white px-4 text-sm text-zinc-900 outline-none transition focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
               >
                 <option value="latest">最新上架</option>
@@ -198,7 +198,7 @@ const ProductList = ({ products }) => {
                 <option value="highest-price">價格由高至低</option>
                 <option value="a-z">名稱 A - Z</option>
                 <option value="z-a">名稱 Z - A</option>
-              </select>
+              </NativeSelect>
             </div>
           </div>
         </div>
