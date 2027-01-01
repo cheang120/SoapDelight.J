@@ -47,7 +47,7 @@ const data = [
         <div className="space-y-6">
           <div className="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-4 rounded-lg shadow-sm">
             <h4 className="text-lg font-semibold">澳門 本地送貨</h4>
-            <p className="text-lg">+HKD 0.00</p>
+            <p className="text-lg">+MOP 0.00</p>
             <p className="text-lg">💲購物滿$400免運費；</p>
             <p className="text-lg">✔️ 可商議到特定地點交收；</p>
             <p className="text-lg">❤️ 一般出貨日期大概5至10日；</p>
@@ -62,49 +62,49 @@ const data = [
             <div className="space-y-4">
               <div>
                 <h5 className="text-md font-semibold">香港 空郵掛號</h5>
-                <p className="text-lg">+HKD 50.00</p>
+                <p className="text-lg">+MOP 50.00</p>
                 <p className="text-lg">🌟 請輸入身份證明文件上全名，收件時郵局職員會核對身份證;</p>
                 <p className="text-lg">🌟 不設購物滿指定金額包運費。</p>
               </div>
 
               <div>
                 <h5 className="text-md font-semibold">中國 大陸空郵掛號 (不能寄液體)</h5>
-                <p className="text-lg">+HKD 80.00</p>
+                <p className="text-lg">+MOP 80.00</p>
                 <p className="text-lg">🌟 請輸入身份證明文件上全名，收件時郵局職員會核對身份證；</p>
                 <p className="text-lg">🌟 不設購物滿指定金額包運費。</p>
               </div>
 
               <div>
                 <h5 className="text-md font-semibold">台灣 空郵掛號 (不能寄液體)</h5>
-                <p className="text-lg">+HKD 180.00</p>
+                <p className="text-lg">+MOP 180.00</p>
                 <p className="text-lg">🌟 請輸入身份證明文件上全名，收件時郵局職員會核對身份證；</p>
                 <p className="text-lg">🌟 不設購物滿指定金額包運費。</p>
               </div>
 
               <div>
                 <h5 className="text-md font-semibold">新加坡 空郵掛號 (不能寄液體)</h5>
-                <p className="text-lg">+HKD 219.00</p>
+                <p className="text-lg">+MOP 219.00</p>
                 <p className="text-lg">🌟 請輸入身份證明文件上英文全名，收件時郵局職員會核對身份證；</p>
                 <p className="text-lg">🌟 不設購物滿指定金額包運費。</p>
               </div>
 
               <div>
                 <h5 className="text-md font-semibold">加拿大 空郵掛號 (不能寄液體)</h5>
-                <p className="text-lg">+HKD 339.00</p>
+                <p className="text-lg">+MOP 339.00</p>
                 <p className="text-lg">🌟 請輸入身份證明文件上英文全名，收件時郵局職員會核對身份證；</p>
                 <p className="text-lg">🌟 不設購物滿指定金額包運費。</p>
               </div>
 
               <div>
                 <h5 className="text-md font-semibold">澳洲 空郵掛號 (不能寄液體)</h5>
-                <p className="text-lg">+HKD 403.00</p>
+                <p className="text-lg">+MOP 403.00</p>
                 <p className="text-lg">🌟 請輸入身份證明文件上英文全名，收件時郵局職員會核對身份證；</p>
                 <p className="text-lg">🌟 不設購物滿指定金額包運費。</p>
               </div>
 
               <div>
                 <h5 className="text-md font-semibold">英國 空郵掛號 (不能寄液體 | 税款由收件人承擔)</h5>
-                <p className="text-lg">+HKD 439.00</p>
+                <p className="text-lg">+MOP 439.00</p>
                 <p className="text-lg">🌟 請輸入身份證明文件上英文全名，收件時郵局職員會核對身份證；</p>
                 <p className="text-lg">🌟 不設購物滿指定金額包運費。</p>
               </div>
