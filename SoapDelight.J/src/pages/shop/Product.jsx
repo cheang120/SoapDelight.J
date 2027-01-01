@@ -10,7 +10,6 @@ import {
   selectIsLoading,
 //   selectProducts,
 } from "../../redux/features/product/productSlice";
-import { Spinner } from "../../components/Loader";
 import ProductList from "../../components/product/productList/ProductList";
 import ProductFilter from "../../components/product/productFilter/ProductFilter";
 
@@ -83,11 +82,23 @@ const Product = () => {
                 : "hidden lg:block"
             }`}
           >
-            {isLoading ? null : <ProductFilter />}
+            <ProductFilter />
           </aside>
 
           <div className={`${styles.content} min-w-0`}>
-            {isLoading ? <Spinner /> : <ProductList products={products} />}
+            {isLoading && !products?.length ? (
+              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3" aria-label="正在載入商品">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <div key={i} className="animate-pulse rounded-[1.35rem] border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
+                    <div className="aspect-[4/4.2] rounded-2xl bg-zinc-100 dark:bg-zinc-900" />
+                    <div className="mt-4 h-4 w-2/3 rounded bg-zinc-100 dark:bg-zinc-900" />
+                    <div className="mt-2 h-4 w-1/3 rounded bg-zinc-100 dark:bg-zinc-900" />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <ProductList products={products} />
+            )}
           </div>
         </div>
       </div>

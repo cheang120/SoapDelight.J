@@ -29,7 +29,7 @@ import VerifyCoupon from "../../components/verifyCoupon/VerifyCoupon";
 import { FaMinus, FaPlus, FaRegImage, FaTrashAlt } from "react-icons/fa";
 import { toast } from "react-toastify";
 
-const formatMoney = (value) => `$${Number(value || 0).toFixed(2)}`;
+import { formatMoney } from "../../utils";
 
 const mapShippingMethodToDeliveryOption = (method) => {
   const fee = Number(method?.fee || 0);
@@ -107,10 +107,10 @@ const Cart = () => {
       : fallbackDeliveryOptions;
   const deliveryOptions =
     selectedDeliveryMethod &&
-    !baseDeliveryOptions.some((option) => option._id === selectedDeliveryMethod._id)
+    !baseDeliveryOptions.some((option) => String(option._id) === String(selectedDeliveryMethod._id))
       ? [selectedDeliveryMethod, ...baseDeliveryOptions]
       : baseDeliveryOptions;
-  const selectedDeliveryId = selectedDeliveryMethod?._id || "";
+  const selectedDeliveryId = selectedDeliveryMethod?._id ? String(selectedDeliveryMethod._id) : "";
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -217,7 +217,9 @@ const Cart = () => {
   };
 
   const handleDeliverySelection = (methodId) => {
-    const method = deliveryOptions.find((option) => option._id === methodId);
+    const method = deliveryOptions.find(
+      (option) => String(option._id) === String(methodId)
+    );
     if (!method) return;
     dispatch(SELECT_DELIVERY_METHOD(method));
     dispatch(CALCULATE_SUBTOTAL({ coupon }));
@@ -431,13 +433,14 @@ const Cart = () => {
                       id="delivery-method"
                       value={selectedDeliveryId}
                       onChange={(e) => handleDeliverySelection(e.target.value)}
+                      onInput={(e) => handleDeliverySelection(e.target.value)}
                       className="mt-3 block min-h-12 w-full rounded-2xl border border-zinc-200 bg-white px-4 text-sm text-zinc-950 outline-none transition focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
                     >
                       <option value="" disabled>
                         請先選擇送貨方式
                       </option>
                       {deliveryOptions.map((method) => (
-                        <option key={method._id} value={method._id}>
+                        <option key={String(method._id)} value={String(method._id)}>
                           {getDeliveryMethodLabel(method.name)}
                         </option>
                       ))}
@@ -447,7 +450,9 @@ const Cart = () => {
                         運費
                       </span>
                       <span className="font-medium text-zinc-950 dark:text-white">
-                        {formatMoney(deliveryFee)}
+                        {selectedDeliveryMethod
+                          ? formatMoney(deliveryFee)
+                          : "選擇送貨方式後計算"}
                       </span>
                     </div>
                     {!selectedDeliveryMethod && (

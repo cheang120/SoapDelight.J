@@ -17,7 +17,7 @@ import styles from "./CheckoutSummary.module.scss";
 import VerifyCoupon from "../../verifyCoupon/VerifyCoupon";
 import { FaRegImage } from "react-icons/fa";
 
-const formatMoney = (value) => `$${Number(value || 0).toFixed(2)}`;
+import { formatMoney } from "../../../utils";
 
 const SummaryImage = ({ image, name }) => {
   const [failed, setFailed] = useState(false);

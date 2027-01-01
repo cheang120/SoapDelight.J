@@ -8,12 +8,11 @@ import {
   updateOrderStatus,
 } from "../../../redux/features/order/OrderSlice";
 
-const STATUS_LABELS = {
-  "Order Placed...": "已下單",
-  "Processing...": "處理中",
-  "Shipped...": "已寄出",
-  Delivered: "已送達",
-};
+import {
+  getCancellationStatusLabel,
+  getOrderStatusLabel,
+  getRefundStatusLabel,
+} from "../../../utils/statusLabels";
 
 const ChangeOrderStatus = () => {
   const { id } = useParams();
@@ -21,9 +20,15 @@ const ChangeOrderStatus = () => {
   const { isLoading, order } = useSelector((state) => state.order);
   const dispatch = useDispatch();
 
-  const currentOrderStatus = order?.orderStatus || "未設定";
-  const currentOrderStatusLabel =
-    STATUS_LABELS[currentOrderStatus] || currentOrderStatus;
+  // orderStatus can be empty on cancelled/refunded orders; fall back to the
+  // cancellation/refund status instead of showing 未設定.
+  const currentOrderStatusLabel = order?.orderStatus
+    ? getOrderStatusLabel(order.orderStatus)
+    : order?.cancellationStatus && order.cancellationStatus !== "none"
+      ? getCancellationStatusLabel(order.cancellationStatus)
+      : order?.refundStatus && order.refundStatus !== "none"
+        ? getRefundStatusLabel(order.refundStatus)
+        : "未設定";
 
   const updateOrder = async (e, orderId) => {
     e.preventDefault();

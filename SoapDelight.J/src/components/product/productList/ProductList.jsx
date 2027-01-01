@@ -97,6 +97,12 @@ const ProductList = ({ products }) => {
   //   End Pagination
 
   useEffect(() => {
+    const clearSearch = () => { setSearch(""); setSort("latest"); };
+    window.addEventListener("soapdelight:clear-shop-search", clearSearch);
+    return () => window.removeEventListener("soapdelight:clear-shop-search", clearSearch);
+  }, []);
+
+  useEffect(() => {
     dispatch(SORT_PRODUCTS({ products, sort }));
   }, [dispatch, products, sort]);
 
@@ -184,6 +190,7 @@ const ProductList = ({ products }) => {
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
+                onInput={(e) => setSort(e.target.value)}
                 className="min-h-11 rounded-full border border-zinc-200 bg-white px-4 text-sm text-zinc-900 outline-none transition focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
               >
                 <option value="latest">最新上架</option>

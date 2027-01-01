@@ -104,6 +104,20 @@ const deriveSelectedDeliveryMethod = (cartItems = [], storedMethod = null) => {
     };
   }
 
+  // Restore a previously selected postal method too. Previously only pickup
+  // was restored, so a cart re-sync (e.g. getCartDB) whose items contained
+  // no Shipping entry silently dropped the selection and reset the
+  // delivery-method select to its placeholder.
+  if (storedMethod?._id) {
+    return {
+      ...storedMethod,
+      price: Number(storedMethod.price || 0),
+      category: "Shipping",
+      cartQuantity: 1,
+      isPickup: false,
+    };
+  }
+
   return null;
 };
 
@@ -210,7 +224,7 @@ const cartSlice = createSlice({
             state.selectedDeliveryMethod
           );
           syncCartStorage(state);
-          toast.success(`${action.payload.name} selected as delivery method`, {
+          toast.success(`已選擇送貨方式：${action.payload.name}`, {
             position: "top-left",
           });
           return;
@@ -255,7 +269,7 @@ const cartSlice = createSlice({
             toast.info("已達網店可購買數量上限");
           } else {
             state.cartItems[productIndex].cartQuantity += 1;
-            toast.success(`${action.payload.name} increased by one`, {
+            toast.success(`${action.payload.name} 數量已增加`, {
               position: "top-left",
             });
           }
@@ -265,7 +279,7 @@ const cartSlice = createSlice({
           // Add item to the cart
           const tempProduct = { ...normalizedProduct, cartQuantity: 1 };
           state.cartItems.push(tempProduct);
-          toast.success(`${action.payload.name} added to cart`, {
+          toast.success(`${action.payload.name} 已加入購物車`, {
             position: "top-left",
           });
         }
@@ -284,7 +298,7 @@ const cartSlice = createSlice({
   
         if (state.cartItems[productIndex].cartQuantity > 1) {
           state.cartItems[productIndex].cartQuantity -= 1;
-          toast.success(`${action.payload.name} decreased by one`, {
+          toast.success(`${action.payload.name} 數量已減少`, {
             position: "top-left",
           });
         } else if (state.cartItems[productIndex].cartQuantity === 1) {
@@ -292,7 +306,7 @@ const cartSlice = createSlice({
             (item) => item._id !== action.payload._id
           );
           state.cartItems = newCartItem;
-          toast.success(`${action.payload.name} removed from cart`, {
+          toast.success(`${action.payload.name} 已從購物車移除`, {
             position: "top-left",
           });
         }
@@ -310,7 +324,7 @@ const cartSlice = createSlice({
         );
   
         state.cartItems = newCartItem;
-        toast.success(`${action.payload.name} removed from cart`, {
+        toast.success(`${action.payload.name} 已從購物車移除`, {
           position: "top-left",
         });
 
@@ -331,7 +345,7 @@ const cartSlice = createSlice({
         state.shippingFee = 0;
         state.totalWithShippingFee = 0;
         state.selectedDeliveryMethod = null;
-        toast.info(`Cart cleared`, {
+        toast.info(`購物車已清除`, {
           position: "top-left",
         });
 

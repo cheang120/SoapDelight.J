@@ -20,7 +20,7 @@ const EditProduct = () => {
   const productEdit = useSelector(selectProduct);
 
   const [files, setFiles] = useState([]);
-  const [product, setProduct] = useState(productEdit);
+  const [product, setProduct] = useState(null);
   const [description, setDescription] = useState("");
   const [inventoryOverview, setInventoryOverview] = useState(null);
   const [inventoryMapping, setInventoryMapping] = useState({
@@ -95,6 +95,8 @@ const EditProduct = () => {
 
 
   useEffect(() => {
+    // Ignore stale product from a previous edit page.
+    if (productEdit && String(productEdit._id) !== String(id)) return;
     setProduct(
       productEdit
         ? {
@@ -117,7 +119,7 @@ const EditProduct = () => {
     setDescription(
       productEdit && productEdit.description ? productEdit.description : ""
     );
-  }, [productEdit]);
+  }, [productEdit, id]);
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -191,6 +193,9 @@ const EditProduct = () => {
           </div>
         </header>
 
+      {!product || String(product._id) !== String(id) ? (
+        <p className="admin-product-page-subtitle">正在載入商品資料…</p>
+      ) : (
       <ProductForm
         saveProduct={saveProduct}
         product={product}
@@ -208,6 +213,7 @@ const EditProduct = () => {
         handleInventoryMappingChange={handleInventoryMappingChange}
 
       />
+      )}
       </div>
     </section>
   );

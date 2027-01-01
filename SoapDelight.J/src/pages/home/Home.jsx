@@ -13,7 +13,6 @@ import {
 import "./Home.scss";
 import { getProducts } from "../../redux/features/product/productSlice.jsx";
 import ProductItem from "../../components/product/productItem/ProductItem";
-import { Spinner } from "../../components/Loader";
 import { ProductImage } from "../../utils/productImageFallback.jsx";
 
 const trustPoints = [
@@ -268,7 +267,7 @@ const Home = () => {
                             </h2>
                           </div>
                           <p className="text-base font-semibold sm:text-lg">
-                            ${slideProduct.price}
+                            MOP${slideProduct.price}
                           </p>
                         </div>
                       </Link>
@@ -387,8 +386,14 @@ const Home = () => {
         </SectionHeading>
 
         {isLoading && latestProducts.length === 0 ? (
-          <div className="flex justify-center py-12">
-            <Spinner />
+          <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="正在載入商品">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="animate-pulse rounded-[1.35rem] border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
+                <div className="aspect-[4/4.2] rounded-2xl bg-zinc-100 dark:bg-zinc-900" />
+                <div className="mt-4 h-4 w-2/3 rounded bg-zinc-100 dark:bg-zinc-900" />
+                <div className="mt-2 h-4 w-1/3 rounded bg-zinc-100 dark:bg-zinc-900" />
+              </div>
+            ))}
           </div>
         ) : (
           <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">

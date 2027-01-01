@@ -135,10 +135,10 @@ const ProductItem = ({ product, grid, _id, name, price, regularPrice }) => {
           <p className={styles.listPrice}>
             {hasDiscount && (
               <del className="mr-2 text-sm font-medium text-zinc-400">
-                ${regularPrice}
+                MOP${regularPrice}
               </del>
             )}
-            ${price}
+            MOP${price}
           </p>
 
           {!isPurchasable ? (
@@ -199,9 +199,9 @@ const ProductItem = ({ product, grid, _id, name, price, regularPrice }) => {
 
           <p className="mt-3 flex items-center gap-2">
             {hasDiscount && (
-              <del className="text-sm text-zinc-400">${regularPrice}</del>
+              <del className="text-sm text-zinc-400">MOP${regularPrice}</del>
             )}
-            <span className="text-base font-semibold text-zinc-950 dark:text-white">{`$${price}`}</span>
+            <span className="text-base font-semibold text-zinc-950 dark:text-white">{`$MOP${price}`}</span>
           </p>
         </div>
 
