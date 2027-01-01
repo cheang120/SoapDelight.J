@@ -17,9 +17,9 @@ const REFUND_WAITING_MESSAGE =
 const REFUND_TIMEOUT_MESSAGE =
   "退款已提交，仍在等待 Stripe webhook 確認。請稍後重新整理。";
 
-const formatMoney = (value, currency = "HKD") => {
+const formatMoney = (value, currency = "MOP") => {
   if (value === null || value === undefined || value === "") return "未能取得";
-  return `${String(currency || "HKD").toUpperCase()} $${Number(value).toFixed(2)}`;
+  return `MOP $${Number(value).toFixed(2)}`; // owner-confirmed display currency
 };
 
 const feeSourceLabel = (source) => {

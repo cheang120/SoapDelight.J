@@ -93,6 +93,9 @@ const CheckoutDetails = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    // Only the explicit submit button may advance checkout; Enter/select
+    // changes must never implicitly submit.
+    if (e.nativeEvent?.submitter?.type !== "submit") return;
     const normalizedShipping = {
       ...shippingAddress,
       email: shippingAddress.email?.trim(),
@@ -231,7 +234,7 @@ const CheckoutDetails = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className={styles.layout}>
+        <form onSubmit={handleSubmit} onKeyDown={(e)=>{if(e.key==="Enter"&&e.target.tagName!=="TEXTAREA"&&e.target.type!=="submit")e.preventDefault();}} className={styles.layout}>
           <div className={styles.formColumn}>
             {renderAddressSection(
               "聯絡資料",

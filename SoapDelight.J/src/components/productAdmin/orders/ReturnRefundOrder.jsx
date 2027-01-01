@@ -18,9 +18,9 @@ const WAITING_MESSAGE = "已提交 Stripe 退款，正在等待確認及退貨�
 const TIMEOUT_MESSAGE =
   "退款已提交，仍在等待 Stripe webhook 確認。請稍後重新整理。";
 
-const formatMoney = (value, currency = "HKD") => {
+const formatMoney = (value, currency = "MOP") => {
   if (value === null || value === undefined || value === "") return "未能取得";
-  return `${String(currency || "HKD").toUpperCase()} $${Number(value).toFixed(2)}`;
+  return `MOP $${Number(value).toFixed(2)}`; // owner-confirmed display currency
 };
 
 const feeSourceLabel = (source) => {
@@ -284,7 +284,7 @@ const ReturnRefundOrder = ({ order }) => {
   const feeUnavailable =
     returnRefundPreview?.stripeFeeAmountMinor === null ||
     returnRefundPreview?.stripeFeeAmountMinor === undefined;
-  const currency = returnRefundPreview?.paymentCurrency || "HKD";
+  const currency = returnRefundPreview?.paymentCurrency || "MOP";
   const customerMind = order?.returnReasonType === "customer_change_mind";
   const otherCase = order?.returnReasonType === "other";
   const estimatedRefundAmount = (() => {
@@ -589,7 +589,7 @@ const ReturnRefundOrder = ({ order }) => {
                 <strong>
                   {formatMoney(
                     paymentAmountValue,
-                    order?.paymentCurrency || "HKD"
+                    order?.paymentCurrency || "MOP"
                   )}
                 </strong>
               </div>
@@ -604,7 +604,7 @@ const ReturnRefundOrder = ({ order }) => {
                     Number(order?.coupon?.discount || 0) > 0
                       ? completedBreakdown.productSubtotalAfterDiscount
                       : completedBreakdown.productSubtotal,
-                    order?.refundCurrency || order?.paymentCurrency || "HKD"
+                    order?.refundCurrency || order?.paymentCurrency || "MOP"
                   )}
                 </strong>
               </div>
@@ -613,7 +613,7 @@ const ReturnRefundOrder = ({ order }) => {
                 <strong>
                   {formatMoney(
                     completedBreakdown.originalShippingFee,
-                    order?.refundCurrency || order?.paymentCurrency || "HKD"
+                    order?.refundCurrency || order?.paymentCurrency || "MOP"
                   )}
                 </strong>
               </div>
@@ -622,7 +622,7 @@ const ReturnRefundOrder = ({ order }) => {
                 <strong>
                   {formatMoney(
                     order?.stripeFeeAmount,
-                    order?.stripeFeeCurrency || order?.paymentCurrency || "HKD"
+                    order?.stripeFeeCurrency || order?.paymentCurrency || "MOP"
                   )}
                 </strong>
               </div>
@@ -631,7 +631,7 @@ const ReturnRefundOrder = ({ order }) => {
                 <strong>
                   {formatMoney(
                     order?.returnShippingDeduction ?? 0,
-                    order?.refundCurrency || order?.paymentCurrency || "HKD"
+                    order?.refundCurrency || order?.paymentCurrency || "MOP"
                   )}
                 </strong>
               </div>
@@ -640,7 +640,7 @@ const ReturnRefundOrder = ({ order }) => {
                 <strong>
                   {formatMoney(
                     order?.refundAmount,
-                    order?.refundCurrency || order?.paymentCurrency || "HKD"
+                    order?.refundCurrency || order?.paymentCurrency || "MOP"
                   )}
                 </strong>
               </div>
@@ -688,7 +688,7 @@ const ReturnRefundOrder = ({ order }) => {
               <div>
                 <span>實際退款金額</span>
                 <strong>
-                  {formatMoney(0, order?.paymentCurrency || "HKD")}
+                  {formatMoney(0, order?.paymentCurrency || "MOP")}
                 </strong>
               </div>
               <div>

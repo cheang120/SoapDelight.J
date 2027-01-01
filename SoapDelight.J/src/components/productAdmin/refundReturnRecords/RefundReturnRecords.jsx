@@ -22,9 +22,9 @@ const filterOptions = [
   { value: "follow_up", label: "處理中 / 需跟進" },
 ];
 
-const money = (value, currency = "HKD") => {
+const money = (value, currency = "MOP") => {
   const amount = Number(value || 0);
-  return `${currency} $${amount.toLocaleString("en-HK", {
+  return `MOP $${amount.toLocaleString("en-HK", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
@@ -159,7 +159,7 @@ const RefundReturnRecords = () => {
               </thead>
               <tbody>
                 {filteredRecords.map((record) => {
-                  const currency = record.paymentCurrency || "HKD";
+                  const currency = record.paymentCurrency || "MOP";
                   const eventDate =
                     record.refundSucceededAt ||
                     record.noRefundClosedAt ||

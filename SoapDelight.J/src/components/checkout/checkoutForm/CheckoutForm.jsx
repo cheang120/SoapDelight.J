@@ -70,6 +70,7 @@ export default function CheckoutForm({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (e.nativeEvent?.submitter?.type !== "submit") return;
     setMessage("");
 
     if (!stripe || !elements) {
@@ -145,7 +146,7 @@ export default function CheckoutForm({
                 <p>付款將透過 Stripe 安全處理。</p>
               </div>
 
-              <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit} onKeyDown={(e)=>{if(e.key==="Enter"&&e.target.type!=="submit")e.preventDefault();}}>
                 <div className={styles.paymentElement}>
                   <PaymentElement options={{ layout: "tabs" }} />
                 </div>
