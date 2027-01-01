@@ -220,7 +220,7 @@ const StockMovements = () => {
   };
 
   const renderProductSelect = (name, value, onChange) => (
-    <select name={name} value={value} onChange={onChange}>
+    <select name={name} value={value} onChange={onChange} onInput={onChange}>
       <option value="">選擇商品</option>
       {productOptions.map((product) => (
         <option key={product.productId} value={product.productId}>
@@ -231,7 +231,7 @@ const StockMovements = () => {
   );
 
   const renderLocationSelect = (name, value, onChange, defaultLabel = "選擇地點") => (
-    <select name={name} value={value} onChange={onChange}>
+    <select name={name} value={value} onChange={onChange} onInput={onChange}>
       <option value="">{defaultLabel}</option>
       {activeLocations.map((location) => (
         <option key={location._id} value={location.code}>

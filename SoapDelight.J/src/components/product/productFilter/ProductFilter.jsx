@@ -4,6 +4,7 @@ import {
   FILTER_BY_BRAND,
   FILTER_BY_CATEGORY,
   FILTER_BY_PRICE,
+  FILTER_BY_SEARCH,
 } from "../../../redux/features/product/filtersSlice";
 import { GET_PRICE_RANGE } from "../../../redux/features/product/productSlice";
 import Slider from "rc-slider";
@@ -15,7 +16,15 @@ const ProductFilter = () => {
   );
   const [category, setCategory] = useState("All");
   const [brand, setBrand] = useState("All");
-  const [price, setPrice] = useState([50, 1500]);
+  const [price, setPrice] = useState(null);
+  // Slider bounds come from the loaded catalogue (GET_PRICE_RANGE); the
+  // selected range defaults to the full range instead of a hardcoded
+  // $50-$1,500 that disagreed with the slider maximum.
+  const priceRange =
+    price ??
+    (Number.isFinite(minPrice) && Number.isFinite(maxPrice)
+      ? [minPrice, maxPrice]
+      : [0, 0]);
 
   const dispatch = useDispatch();
   const visibleProducts = products?.filter(
@@ -41,7 +50,7 @@ const ProductFilter = () => {
   };
 
   useEffect(() => {
-    dispatch(FILTER_BY_PRICE({ products, price }));
+    if (price) dispatch(FILTER_BY_PRICE({ products, price }));
   }, [dispatch, products, price]);
 
   const allBrands = [
@@ -55,6 +64,10 @@ const ProductFilter = () => {
     setCategory("All");
     setBrand("All");
     setPrice([minPrice, maxPrice]);
+    dispatch(FILTER_BY_CATEGORY({ products, category: "All" }));
+    dispatch(FILTER_BY_SEARCH({ products, search: "" }));
+    // Search text lives in ProductList; tell it to clear too.
+    window.dispatchEvent(new Event("soapdelight:clear-shop-search"));
   };
 
   return (
@@ -98,6 +111,7 @@ const ProductFilter = () => {
           <select
             value={brand}
             onChange={(e) => setBrand(e.target.value)}
+            onInput={(e) => setBrand(e.target.value)}
             className="min-h-11 w-full rounded-2xl border border-zinc-200 bg-white px-4 text-sm text-zinc-900 outline-none transition focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
           >
             {allBrands.map((brandOption) => (
@@ -115,7 +129,7 @@ const ProductFilter = () => {
             價格
           </h4>
           <span className="text-sm text-zinc-500 dark:text-zinc-400">
-            ${price[0]} - ${price[1]}
+            MOP${priceRange[0]} - MOP${priceRange[1]}
           </span>
         </div>
         <div className="mt-5 px-1">
@@ -123,7 +137,7 @@ const ProductFilter = () => {
             range
             min={minPrice}
             max={maxPrice}
-            value={price}
+            value={priceRange}
             onChange={(nextPrice) => setPrice(nextPrice)}
             trackStyle={[{ backgroundColor: "#18181b", height: 4 }]}
             handleStyle={[

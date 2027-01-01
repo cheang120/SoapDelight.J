@@ -316,11 +316,11 @@ const ProductDetails = () => {
               <div className="mt-8 flex items-end gap-3">
                 {hasDiscount && (
                   <del className="pb-1 text-lg text-zinc-400">
-                    ${product.regularPrice}
+                    MOP${product.regularPrice}
                   </del>
                 )}
                 <p className="text-4xl font-semibold text-zinc-950 dark:text-white">
-                  ${product.price}
+                  MOP${product.price}
                 </p>
               </div>
 
@@ -352,6 +352,7 @@ const ProductDetails = () => {
                 </div>
               )}
 
+              {canPurchase && (
               <div className="mt-8 rounded-[1.25rem] border border-zinc-100 bg-[#fcfcfa] p-4 dark:border-zinc-800 dark:bg-zinc-900/70 sm:p-5">
                 <p className="mb-3 text-sm font-medium text-zinc-700 dark:text-zinc-200">
                   數量
@@ -389,6 +390,7 @@ const ProductDetails = () => {
                   </p>
                 </div>
               </div>
+              )}
 
               <div className="mt-6 grid gap-3 md:grid-cols-[1fr_auto]">
                 <button

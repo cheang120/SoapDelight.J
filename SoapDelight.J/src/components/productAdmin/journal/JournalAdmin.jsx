@@ -126,7 +126,12 @@ const JournalAdmin = () => {
       if (!confirmed) return null;
 
       await journalService.updateArticleStatus(article._id, nextStatus);
-      toast.success(`${label}完成。`);
+      setArticles((prev) =>
+        prev.map((item) =>
+          item._id === article._id ? { ...item, status: nextStatus } : item
+        )
+      );
+      toast.success(`「${article.title}」已${label}。`);
       await loadArticles();
     }).catch((error) => {
       if (error) toast.error(getErrorMessage(error, `${label}失敗`));

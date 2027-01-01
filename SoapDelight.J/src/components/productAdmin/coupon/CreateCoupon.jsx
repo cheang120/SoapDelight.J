@@ -42,9 +42,15 @@ const CreateCoupon = ({reloadCoupon}) => {
       expiresAt: normalizedExpiry,
     };
     // console.log(formData);
-    dispatch(createCoupon(formData));
-    setName("");
-    setDiscount(0);
+    const result = await dispatch(createCoupon(formData));
+    if (createCoupon.fulfilled.match(result)) {
+      toast.success("優惠券已建立。");
+      await dispatch(getCoupons());
+      setName("");
+      setDiscount(0);
+    } else {
+      toast.error(result.payload || "未能建立優惠券");
+    }
 
   };
 

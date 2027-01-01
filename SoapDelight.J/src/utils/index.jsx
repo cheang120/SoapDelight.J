@@ -1,3 +1,9 @@
+// Storefront currency is MOP (Macau pickup; shippingMethod model defaults currency to MOP).
+export const CURRENCY_LABEL = "MOP$";
+export const formatMoney = (value) =>
+  `${CURRENCY_LABEL}${Number(value || 0).toFixed(2)}`;
+export const formatPrice = (value) => `${CURRENCY_LABEL}${value}`;
+
 export const shortenText = (text, n) => {
     if (text.length > n) {
       const shoretenedText = text.substring(0, n).concat("...");

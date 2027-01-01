@@ -148,7 +148,7 @@ export default function Journal() {
 
       <section className="journal-subscribe-callout">
         <div>
-          <p className="journal-eyebrow">Newsletter Preview</p>
+          <p className="journal-eyebrow">生活香氣誌訂閱</p>
           <h2>讓香氣知識與手作故事，慢慢送到你身邊</h2>
           <p>
             將來我們會把生活香氣誌的文章、新品靈感和品牌手記，整理成電郵分享給已訂閱的客人。
