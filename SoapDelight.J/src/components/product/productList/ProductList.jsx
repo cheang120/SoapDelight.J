@@ -77,7 +77,7 @@ const ProductList = ({ products }) => {
   //   Begin Pagination
   // const [currentItems, setCurrentItems] = useState([]);
   // const [pageCount, setPageCount] = useState(0);
-  const itemsPerPage = 9;
+  const itemsPerPage = 12;
 
   const [itemOffset, setItemOffset] = useState(0);
   const endOffset = itemOffset + itemsPerPage
@@ -144,10 +144,11 @@ const ProductList = ({ products }) => {
   return (
     <div className={`${styles["product-list"]} min-w-0`} id="product">
       <div className="rounded-[1.5rem] border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950 sm:p-5">
-        <div className="flex flex-col gap-4 border-b border-zinc-100 pb-4 dark:border-zinc-800">
-          <Search value={search} onChange={(e) => setSearch(e.target.value)} />
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-b border-zinc-100 pb-4 dark:border-zinc-800">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="min-w-0 flex-1 lg:max-w-sm">
+              <Search value={search} onChange={(e) => setSearch(e.target.value)} />
+            </div>
             <div className="flex flex-wrap items-center gap-3 text-sm text-zinc-600 dark:text-zinc-300">
               <div className="flex items-center gap-2 rounded-full border border-zinc-200 px-3 py-2 dark:border-zinc-700">
                 <span className="font-medium text-zinc-950 dark:text-white">

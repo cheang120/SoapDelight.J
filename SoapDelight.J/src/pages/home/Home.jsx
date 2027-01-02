@@ -13,7 +13,7 @@ import {
 import "./Home.scss";
 import { getProducts } from "../../redux/features/product/productSlice.jsx";
 import ProductItem from "../../components/product/productItem/ProductItem";
-import { ProductImage } from "../../utils/productImageFallback.jsx";
+import { ProductImage, getProductImage } from "../../utils/productImageFallback.jsx";
 
 const trustPoints = [
   { title: "小批量手作", icon: FaHandHoldingHeart },
@@ -121,7 +121,8 @@ const Home = () => {
       .sort(sortFeaturedProducts);
 
     if (selectedFeaturedProducts.length > 0) {
-      return selectedFeaturedProducts;
+      const withPhoto = selectedFeaturedProducts.filter((p) => getProductImage(p));
+      return withPhoto.length > 0 ? withPhoto : selectedFeaturedProducts;
     }
 
     return visibleProducts.slice(0, Math.min(4, visibleProducts.length));
@@ -154,14 +155,17 @@ const Home = () => {
   };
   const goToPreviousHeroProduct = () => goToHeroProduct(heroIndex - 1);
   const goToNextHeroProduct = () => goToHeroProduct(heroIndex + 1);
-  const latestProducts = visibleProducts
+  const latestByDate = visibleProducts
     .slice()
     .sort(
       (a, b) =>
         new Date(b?.createdAt || 0).getTime() -
         new Date(a?.createdAt || 0).getTime()
-    )
-    .slice(0, 9);
+    );
+  const latestWithPhoto = latestByDate.filter((p) => getProductImage(p));
+  const latestProducts = (
+    latestWithPhoto.length >= 6 ? latestWithPhoto : latestByDate
+  ).slice(0, 9);
 
   const collectionCards = useMemo(() => {
     const groupedCollections = new Map();
@@ -189,7 +193,13 @@ const Home = () => {
 
       currentCollection.count += 1;
 
-      if (sortHomeProducts(product, currentCollection.product) < 0) {
+      const currentHasPhoto = Boolean(getProductImage(currentCollection.product));
+      const productHasPhoto = Boolean(getProductImage(product));
+      if (
+        (productHasPhoto && !currentHasPhoto) ||
+        (productHasPhoto === currentHasPhoto &&
+          sortHomeProducts(product, currentCollection.product) < 0)
+      ) {
         currentCollection.product = product;
       }
     });
@@ -199,10 +209,6 @@ const Home = () => {
     );
   }, [visibleProducts]);
 
-  const loopingCollectionCards =
-    collectionCards.length > 1
-      ? [...collectionCards, ...collectionCards]
-      : collectionCards;
 
   return (
     <main className="home-page bg-white text-zinc-950 dark:bg-zinc-950 dark:text-white">
@@ -342,11 +348,9 @@ const Home = () => {
         {collectionCards.length > 0 ? (
           <div className="home-category-carousel mx-auto max-w-7xl">
             <div
-              className={`home-category-track ${
-                collectionCards.length <= 1 ? "home-category-track--static" : ""
-              }`}
+              className="home-category-track"
             >
-              {loopingCollectionCards.map((collection, index) => (
+              {collectionCards.map((collection, index) => (
                 <Link
                   key={`home-category-${collection.title}-${index}`}
                   to={collection.to}

@@ -17,67 +17,35 @@
 }
 
 .home-category-carousel {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 4rem,
-    #000 calc(100% - 4rem),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 4rem,
-    #000 calc(100% - 4rem),
-    transparent
-  );
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.home-category-carousel::-webkit-scrollbar { display: none; }
 
 .home-category-track {
   display: flex;
-  width: max-content;
   gap: 1rem;
-  animation: homeCategoryScroll 48s linear infinite;
-}
-
-.home-category-track--static {
-  animation: none;
-}
-
-.home-category-carousel:hover .home-category-track {
-  animation-play-state: paused;
 }
 
 .home-category-card {
   flex: 0 0 auto;
   width: min(78vw, 320px);
+  scroll-snap-align: start;
 }
 
 @media (min-width: 1024px) {
-  .home-category-card {
-    width: 320px;
+  .home-category-carousel { overflow: visible; }
+  .home-category-track {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-}
-
-@keyframes homeCategoryScroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(calc(-50% - 0.5rem));
-  }
+  .home-category-card { width: auto; min-height: 280px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-category-track {
-    animation: none;
-  }
-
-  .home-hero-track {
-    transition: none;
-  }
+  .home-hero-track { transition: none; }
 }
 .home-hero-carousel {
   position: relative;

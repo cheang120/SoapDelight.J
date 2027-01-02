@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  FILTER_BY_BRAND,
   FILTER_BY_CATEGORY,
   FILTER_BY_PRICE,
   FILTER_BY_SEARCH,
@@ -9,14 +8,12 @@ import {
 import { GET_PRICE_RANGE } from "../../../redux/features/product/productSlice";
 import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
-import NativeSelect from "../../nativeSelect/NativeSelect";
 
 const ProductFilter = () => {
   const { products, minPrice, maxPrice } = useSelector(
     (state) => state.product
   );
   const [category, setCategory] = useState("All");
-  const [brand, setBrand] = useState("All");
   const [price, setPrice] = useState(null);
   // Slider bounds come from the loaded catalogue (GET_PRICE_RANGE); the
   // selected range defaults to the full range instead of a hardcoded
@@ -37,9 +34,6 @@ const ProductFilter = () => {
     ...new Set(visibleProducts?.map((product) => product.category)),
   ];
 
-  useEffect(() => {
-    dispatch(FILTER_BY_BRAND({ products, brand }));
-  }, [dispatch, products, brand]);
 
   useEffect(() => {
     dispatch(GET_PRICE_RANGE({ products }));
@@ -54,16 +48,9 @@ const ProductFilter = () => {
     if (price) dispatch(FILTER_BY_PRICE({ products, price }));
   }, [dispatch, products, price]);
 
-  const allBrands = [
-    "All",
-    ...new Set(
-      visibleProducts?.map((product) => product.brand).filter(Boolean) || []
-    ),
-  ];
 
   const clearFilters = () => {
     setCategory("All");
-    setBrand("All");
     setPrice([minPrice, maxPrice]);
     dispatch(FILTER_BY_CATEGORY({ products, category: "All" }));
     dispatch(FILTER_BY_SEARCH({ products, search: "" }));
@@ -98,28 +85,9 @@ const ProductFilter = () => {
               }`}
               onClick={() => filterProductCategory(cat)}
             >
-              {cat === "All" ? "全部" : cat}
+              {cat === "All" ? `全部 (${visibleProducts?.length || 0})` : `${cat} (${visibleProducts?.filter((p) => p.category === cat).length || 0})`}
             </button>
           ))}
-        </div>
-      </div>
-
-      <div>
-        <h4 className="text-sm font-semibold text-zinc-900 dark:text-white">
-          品牌
-        </h4>
-        <div className="mt-3">
-          <NativeSelect
-            value={brand}
-            onChangeValue={setBrand}
-            className="min-h-11 w-full rounded-2xl border border-zinc-200 bg-white px-4 text-sm text-zinc-900 outline-none transition focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
-          >
-            {allBrands.map((brandOption) => (
-              <option key={brandOption} value={brandOption}>
-                {brandOption === "All" ? "全部" : brandOption}
-              </option>
-            ))}
-          </NativeSelect>
         </div>
       </div>
 
@@ -153,6 +121,33 @@ const ProductFilter = () => {
               },
             ]}
             railStyle={{ backgroundColor: "#e4e4e7", height: 4 }}
+          />
+        </div>
+        <div className="mt-4 flex items-center gap-2">
+          <input
+            type="number"
+            aria-label="最低價格"
+            className="min-h-10 w-full min-w-0 rounded-full border border-zinc-200 bg-white px-3 text-sm text-zinc-900 outline-none focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
+            value={priceRange[0]}
+            min={minPrice}
+            max={priceRange[1]}
+            onChange={(e) => {
+              const v = Number(e.target.value);
+              if (Number.isFinite(v)) setPrice([Math.min(v, priceRange[1]), priceRange[1]]);
+            }}
+          />
+          <span className="text-zinc-400">–</span>
+          <input
+            type="number"
+            aria-label="最高價格"
+            className="min-h-10 w-full min-w-0 rounded-full border border-zinc-200 bg-white px-3 text-sm text-zinc-900 outline-none focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
+            value={priceRange[1]}
+            min={priceRange[0]}
+            max={maxPrice}
+            onChange={(e) => {
+              const v = Number(e.target.value);
+              if (Number.isFinite(v)) setPrice([priceRange[0], Math.max(v, priceRange[0])]);
+            }}
           />
         </div>
       </div>
