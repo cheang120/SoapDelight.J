@@ -40,8 +40,7 @@ export const getProductPlaceholderLabel = (category) => {
   return CATEGORY_LABELS[categoryKey] || String(category || "商品");
 };
 
-const ProductImageFallback = ({ category, className = "" }) => {
-  const categoryLabel = getProductPlaceholderLabel(category);
+const ProductImageFallback = ({ className = "" }) => {
 
   return (
     <div
@@ -50,9 +49,6 @@ const ProductImageFallback = ({ category, className = "" }) => {
     >
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-zinc-400 shadow-sm dark:bg-zinc-950 dark:text-zinc-500">
         <FaRegImage size={22} />
-      </span>
-      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
-        {categoryLabel}
       </span>
       <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-100">
         相片稍後補上

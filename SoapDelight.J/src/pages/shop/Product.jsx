@@ -39,20 +39,17 @@ const Product = () => {
   };
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#fbfcfa] px-4 py-10 text-zinc-950 dark:bg-zinc-950 dark:text-white sm:px-6 lg:px-8">
+    <main className="min-h-screen overflow-x-hidden bg-[#fbfcfa] px-4 py-6 text-zinc-950 dark:bg-zinc-950 dark:text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl overflow-x-hidden">
-        <section className="mb-10 rounded-[1.75rem] border border-zinc-200 bg-white px-6 py-10 dark:border-zinc-800 dark:bg-zinc-950 sm:px-8">
+        <section className="mb-6 rounded-[1.75rem] border border-zinc-200 bg-white px-6 py-6 dark:border-zinc-800 dark:bg-zinc-950 sm:px-8">
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.24em] text-emerald-700">
             商品系列
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-5xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
             選購
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-300">
-            由手作護理、香氣蠟燭、陶瓷器物到生活禮品，慢慢選一件適合日常或送禮的作品。
-          </p>
-          <p className="mt-2 max-w-2xl text-sm leading-7 text-zinc-500 dark:text-zinc-400">
-            部分商品可能暫時缺貨，仍可透過聯絡我們查詢補貨或寄賣點供應。
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-300 sm:text-base sm:leading-7">
+            由手作護理、香氣蠟燭、陶瓷器物到生活禮品，慢慢選一件適合日常或送禮的作品。部分商品可透過 WhatsApp 查詢寄賣點供應。
           </p>
         </section>
 
@@ -79,7 +76,7 @@ const Product = () => {
             className={`${
               showFilter
                 ? "fixed inset-x-4 top-20 z-50 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-[1.5rem] border border-zinc-200 bg-white p-5 shadow-[0_18px_50px_rgba(24,24,27,0.12)] dark:border-zinc-800 dark:bg-zinc-950 lg:static lg:max-h-none lg:shadow-none"
-                : "hidden lg:block"
+                : "hidden lg:sticky lg:top-24 lg:block lg:self-start lg:rounded-[1.5rem] lg:border lg:border-zinc-200 lg:bg-white lg:p-5 dark:lg:border-zinc-800 dark:lg:bg-zinc-950"
             }`}
           >
             <ProductFilter />
